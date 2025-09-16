@@ -2,6 +2,19 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Launch Azure Functions",
+            "type": "func",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/Debug/net8.0/app.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/bin/Debug/net8.0",
+            "preLaunchTask": "build (functions)",
+            "envFile": "${workspaceFolder}/local.settings.json",
+            "logging": {
+                "enableTelemetry": false
+            }
+        },
+        {
             "name": "Attach to .NET Functions",
             "type": "coreclr",
             "request": "attach",
