@@ -1,0 +1,39 @@
+{
+  "name": "Azure Functions .NET",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/azure/azure-dev/azd:latest": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-azurefunctions",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "azureFunctions.deploySubpath": "app",
+        "azureFunctions.projectLanguage": "C#",
+        "azureFunctions.projectRuntime": "~4",
+        "azureFunctions.preDeployTask": "publish (functions)"
+      }
+    }
+  },
+
+  "forwardPorts": [7071],
+  "portsAttributes": {
+    "7071": {
+      "label": "Azure Functions",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspaces/AppFuncRecommendedArchitecture"
+}
